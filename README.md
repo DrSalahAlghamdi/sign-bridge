@@ -1,6 +1,6 @@
-<p align="center"><img src="brand/logo-gold-en.png" alt="Sign Bridge" width="420"></p>
+<p align="center"><img src="brand/logo-stacked-transparent.png" alt="Hands to Soul · من اليد إلى الروح" width="360"></p>
 
-<h1 align="center">Sign Bridge · جسر التواصل</h1>
+<h1 align="center">Hands to Soul · من اليد إلى الروح</h1>
 
 <p align="center"><b>Helping hearing and deaf people talk face to face.</b><br>
 <b>تطبيق يساعد السامعين والصم على التواصل وجهًا لوجه.</b></p>
@@ -8,11 +8,11 @@
 <p align="center">
 <a href="https://drsalahalghamdi.github.io/sign-bridge/"><b>▶ Open the app · افتح التطبيق</b></a> ·
 <a href="https://drsalahalghamdi.github.io/sign-bridge/guide.html"><b>📖 Step-by-step guide · دليل الخطوات</b></a> ·
-<a href="presentation/Sign-Bridge-Presentation.pdf"><b>Presentation · العرض</b></a> ·
+<a href="presentation/Hands-to-Soul-Presentation.pdf"><b>Presentation · العرض</b></a> ·
 <a href="../../issues/new"><b>💬 Share your opinion · شاركنا رأيك</b></a>
 </p>
 
-![Sign Bridge presentation cover](docs/banner.jpg)
+![Hands to Soul presentation cover](docs/banner.jpg)
 
 ---
 
@@ -22,15 +22,15 @@
 - **They sign → you read.** The camera follows their hands and shows each sign as words, in 12 languages, and can read it aloud.
 - **You talk → they read.** Speak or type, then tap **Show them big** to fill the screen with your message.
 - **Teach it any sign.** Type the meaning, tap **Record sign**, and hold the sign for 2 seconds. Repeat 2–3 times. Export signs to a file and import them on another phone.
-- **Arabic and English screens.** The logo changes with the language.
+- **Arabic and English screens.**
 - **Private.** The camera is processed on the device. No video is uploaded.
 - **Installs like an app** and works offline after the first visit.
 
 Languages: English, العربية, 中文, Español, Français, Русский, 日本語, 한국어, हिन्दी, Português, Deutsch, Türkçe.
 
 <p align="center">
-<img src="docs/app-en-desktop.png" alt="Sign Bridge in English on a laptop" width="640">
-<img src="docs/app-en-phone.png" alt="Sign Bridge in English on a phone" width="200">
+<img src="docs/app-en-desktop.png" alt="Hands to Soul in English on a laptop" width="640">
+<img src="docs/app-en-phone.png" alt="Hands to Soul in English on a phone" width="200">
 </p>
 
 ### Try it now
@@ -53,7 +53,7 @@ Open **https://drsalahalghamdi.github.io/sign-bridge/** on a phone or laptop and
 Opening `index.html` by double-clicking won't work: browsers only allow the camera on `https` or `localhost`.
 
 ### Honest limits
-Sign languages differ by country (Saudi, ASL, Chinese and others), and full sign-language translation is still a research problem. Sign Bridge recognises 7 common gestures out of the box (hello, yes, no, I love you, peace, OK, pointing) plus any signs you teach it. It reads hand shapes, so signs that depend on movement or facial expression are harder to tell apart.
+Sign languages differ by country (Saudi, ASL, Chinese and others), and full sign-language translation is still a research problem. Hands to Soul recognises 7 common gestures out of the box (hello, yes, no, I love you, peace, OK, pointing) plus any signs you teach it. It reads hand shapes, so signs that depend on movement or facial expression are harder to tell apart.
 
 ### 💬 We want your opinion
 Tried it? Tell us what worked, what didn't, and which signs you want next: **[open an issue](../../issues/new)**. Deaf and hard-of-hearing users especially welcome.
@@ -68,13 +68,13 @@ Tried it? Tell us what worked, what didn't, and which signs you want next: **[op
 - **هم يشيرون ← أنت تقرأ.** تتابع الكاميرا اليدين وتعرض كل إشارة ككلمات بـ١٢ لغة، ويمكن نطقها بصوت.
 - **أنت تتكلم ← هم يقرؤون.** تحدّث أو اكتب، ثم اضغط **اعرضها لهم بخط كبير** لتملأ رسالتك الشاشة.
 - **علّمه أي إشارة.** اكتب المعنى، واضغط **تسجيل الإشارة**، وثبّت الإشارة ثانيتين. كرّر ٢–٣ مرات. يمكنك تصدير الإشارات إلى ملف واستيرادها على جوال آخر.
-- **واجهة عربية وإنجليزية.** والشعار يتغيّر مع اللغة.
+- **واجهة عربية وإنجليزية.**
 - **خصوصية تامة.** تتم معالجة الكاميرا على الجهاز، ولا يُرفع أي فيديو.
 - **يُثبَّت كتطبيق** ويعمل بدون إنترنت بعد أول زيارة.
 
 <p align="center">
-<img src="docs/app-ar-desktop.png" alt="جسر التواصل بالعربية على الحاسوب" width="640">
-<img src="docs/app-ar-phone.png" alt="جسر التواصل بالعربية على الجوال" width="200">
+<img src="docs/app-ar-desktop.png" alt="من اليد إلى الروح بالعربية على الحاسوب" width="640">
+<img src="docs/app-ar-phone.png" alt="من اليد إلى الروح بالعربية على الجوال" width="200">
 </p>
 
 ### جرّبه الآن
@@ -105,11 +105,11 @@ Tried it? Tell us what worked, what didn't, and which signs you want next: **[op
 
 The full illustrated guide covers running on a Mac, putting it online, installing on phones, using the app, presenting, brand files and a launch checklist, in English and Arabic: **[guide.html](https://drsalahalghamdi.github.io/sign-bridge/guide.html)**.
 
-<p align="center"><img src="docs/guide.png" alt="The Sign Bridge step-by-step guide" width="720"></p>
+<p align="center"><img src="docs/guide.png" alt="The Hands to Soul step-by-step guide" width="720"></p>
 
 ## Presentation · العرض التقديمي
 
-11 slides in English and Arabic: [PDF](presentation/Sign-Bridge-Presentation.pdf) · [slide images](presentation/slides/).
+11 slides in English and Arabic: [PDF](presentation/Hands-to-Soul-Presentation.pdf) · [slide images](presentation/slides/).
 
 | | | |
 |---|---|---|
@@ -118,24 +118,25 @@ The full illustrated guide covers running on a Mac, putting it online, installin
 
 ## Brand · الهوية
 
-Gold stitched logo on Saudi flag green. Made in Saudi Arabia · صُنع في المملكة العربية السعودية.
+Two golden hands open into a butterfly, set with emeralds and diamonds inside a gold ring: a sign carried from the hand to the soul. Green, pearl and gold, clean and light.<br>
+يدان ذهبيتان تتفتّحان فراشةً مرصّعة بالزمرد والألماس داخل حلقة ذهبية: إشارة تنتقل من اليد إلى الروح.
 
 <p align="center">
-<img src="brand/logo-gold-en.png" alt="Logo, English" width="300">
-<img src="brand/logo-gold-ar.png" alt="الشعار بالعربية" width="300">
+<img src="brand/logo-stacked-green.png" alt="Logo on green" width="300">
+<img src="brand/logo-stacked-pearl.png" alt="Logo on pearl" width="300">
 </p>
 
 | Colour | Hex |
 |---|---|
-| Flag Green | `#155231` |
-| Fold Shadow | `#0B3320` |
-| Gold | `#FFB627` |
-| Thread | `#E3B455` |
-| Silver | `#C9D1D8` |
+| Green | `#0F4A2C` |
+| Deep Green | `#08311C` |
+| Gold | `#C9A04A` |
+| Light Gold | `#E2C27A` |
+| Pearl | `#FFFDF7` |
 
-Fonts (free, Google Fonts): **Outfit** and **Manrope** for English, **Alexandria** and **Readex Pro** for Arabic.
+Fonts (free, Google Fonts): **Jost Light** for English, often in spaced capitals, and **IBM Plex Sans Arabic** for Arabic.
 
-Files in [`brand/`](brand/): logos (English, Arabic, ring), 17 gold icons, the Saudi emblem badge and the flag-cloth background. The Saudi emblem is used under the project owner's licence.
+Files in [`brand/`](brand/): stacked and horizontal logos (green, pearl, transparent), the emblem alone, app icons without text, 17 gold icons and the Saudi emblem badge. Made in Saudi Arabia · صُنع في المملكة العربية السعودية. The Saudi emblem is used under the project owner's licence.
 
 ## Files
 
@@ -147,8 +148,10 @@ Files in [`brand/`](brand/): logos (English, Arabic, ring), 17 gold icons, the S
 | `lib/` | Google MediaPipe Tasks Vision 0.10.14 (Apache-2.0) |
 | `models/hand_landmarker.task` | MediaPipe hand landmark model (Apache-2.0) |
 | `presentation/` | PDF and slide images |
-| `brand/` | Logos, icons, colours |
+| `brand/` | Logos, emblem, app icons, gold icons |
 | `docs/` | Screenshots for this page |
 
 ## Put your own copy online
 Fork this repository, then **Settings › Pages › Branch: main, / (root) › Save**. Your link will be `https://YOUR-NAME.github.io/sign-bridge/`.
+
+> The web address still ends in `/sign-bridge/` because that is the repository's name. To change it, rename the repository in **Settings › General** (for example to `hands-to-soul`); the link becomes `https://drsalahalghamdi.github.io/hands-to-soul/`, so update it in this README and on the last slide.
