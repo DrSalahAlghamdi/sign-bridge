@@ -3,90 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sign Bridge · جسر التواصل</title>
-<meta name="description" content="Sign Bridge helps hearing and deaf people talk face to face: the camera reads hand signs and shows them as text, and your speech is shown as big text for them.">
-<meta name="theme-color" content="#155231">
+<title>Hands to Soul · من اليد إلى الروح</title>
+<meta name="description" content="Hands to Soul helps hearing and deaf people talk face to face: the camera reads hand signs and shows them as text, and your speech is shown as big text for them.">
+<meta name="theme-color" content="#0F4A2C">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Sign Bridge">
+<meta name="apple-mobile-web-app-title" content="Hands to Soul">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500..700&family=Manrope:wght@400..700&family=Alexandria:wght@500..700&family=Readex+Pro:wght@300..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..500&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1512);--ink:light-dark(#15191D,#EEF2F0);--soft:light-dark(#EEF1F3,#17221D);--line:light-dark(#C9D0D6,#33443B);--mute:light-dark(#4F5A63,#A9B8AF);--main:#155231;--deep:#0B3320;--accent:#FFB627;--thread:#E3B455;--silver:#C9D1D8;--me:light-dark(#FFF4DC,#2b2414)}
+:root{color-scheme:light dark;--bg:light-dark(#FFFDF7,#08311C);--ink:light-dark(#14231B,#F3EBD8);--soft:light-dark(#F6EEDC,#0F4A2C);--line:light-dark(#E4D6B8,rgba(226,194,122,.28));--mute:light-dark(#5E6B62,#C9BFA6);--main:#0F4A2C;--deep:#08311C;--gold:#C9A04A;--gold2:#E2C27A;--accent:#E2C27A;--me:light-dark(#FFFFFF,#0B3D24)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,"Readex Pro","Noto Sans Arabic","Noto Sans SC","Noto Sans JP","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-header{background:var(--main);position:relative;overflow:hidden;isolation:isolate;color:#fff;border-bottom:3px dashed var(--thread);padding:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 12px calc(16px + env(safe-area-inset-left))}
-.wrap{max-width:1240px;margin:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,"IBM Plex Sans Arabic","Noto Sans SC","Noto Sans JP","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] body{font-family:"IBM Plex Sans Arabic",Jost,system-ui,sans-serif}
+header{background:radial-gradient(circle at 20% 0%,#1B6B42,var(--main) 55%,var(--deep));color:#F3EBD8;padding:calc(14px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) 14px calc(18px + env(safe-area-inset-left))}
+.wrap{max-width:1180px;margin:auto}
 header .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
-.brand{display:flex;gap:12px;align-items:center}
-.brand img.ring{width:52px;height:52px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
-.brand img.word{display:block;height:22px;width:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
-html[lang=ar] .brand img.word{height:40px}
+.brand{display:flex;gap:14px;align-items:center}
+.brand img{width:54px;height:54px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
+h1{margin:0;font-weight:300;line-height:1.2}
+h1 .en{display:block;font:300 19px Jost,sans-serif;letter-spacing:.38em;color:var(--gold2)}
+h1 .ar{display:block;text-align:left;font:300 15px "IBM Plex Sans Arabic",sans-serif;color:#E9DDBF;opacity:.85;margin-top:2px}
+html[lang=ar] h1 .ar{text-align:right}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-h1{margin:0;font-size:30px;line-height:1.05}
-h1 small{display:block;font-size:15px;font-weight:500;color:var(--accent);margin-top:2px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-h2{font-size:21px;line-height:1.2;margin:0 0 8px;font-family:Outfit,Alexandria,system-ui,sans-serif;font-weight:600}
-.steps b,.live,.big,.say{font-family:Outfit,Alexandria,Manrope,"Readex Pro",system-ui,sans-serif}
-main{padding:16px calc(16px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
-.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+h2{font-size:15px;line-height:1.3;margin:0 0 10px;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:light-dark(#8A6418,var(--gold2))}
+html[lang=ar] h2{letter-spacing:0;font-size:18px;text-transform:none}
+main{padding:22px calc(18px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left))}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
-section{background:var(--soft);border-radius:16px;padding:14px;border:2px dashed var(--silver)}
-.stage{position:relative;isolation:isolate;background:#0B3320;outline:2px dashed var(--thread);outline-offset:-8px;border-radius:16px;overflow:hidden;aspect-ratio:4/3}
+section{background:var(--soft);border-radius:18px;padding:16px;border:1px solid var(--line)}
+.stage{position:relative;isolation:isolate;background:radial-gradient(circle at 50% 35%,#16603A,var(--deep));border-radius:18px;overflow:hidden;aspect-ratio:4/3;box-shadow:inset 0 0 0 1px rgba(226,194,122,.35)}
 video,canvas.ov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mirror{transform:scaleX(-1)}
-.live{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font-size:30px;font-weight:700;line-height:1.15;min-height:64px}
-.live small{display:block;font-size:14px;font-weight:400;opacity:.85;margin-top:4px}
-.msg{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;color:#fff;text-align:center;padding:24px;font-size:18px}
-.msg img{width:120px;height:120px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
-button,select,input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px}
-button{cursor:pointer;font-weight:500}
-button.go{background:var(--main);color:#fff;border-color:var(--main)}
-button.hot{background:linear-gradient(#FFD36B,#F2B33A);color:#1d1400;border-color:#C98F22}
-header button,header select{background:linear-gradient(#ffffff,#DCE2E7);color:#15191D;border-color:#C9D1D8}
-header button.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
-button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.say{background:var(--bg);border-radius:12px;padding:12px;min-height:88px;font-size:26px;line-height:1.3;border:1px solid var(--line);overflow-wrap:anywhere}
-.say.me{background:var(--me)}
-.say:empty::before{content:attr(data-ph);color:var(--mute);font-size:16px}
-.hint{font-size:14px;color:var(--mute);margin:8px 0 0}
-.steps{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:0 0 16px;padding:0;list-style:none}
-.steps li{background:var(--soft);border-radius:14px;padding:12px 14px;border:2px dashed var(--thread);border-inline-start:6px solid var(--accent)}
-.steps b{display:block}
-ul.signs{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
-ul.signs li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center}
-ul.signs li b{font-weight:500;flex:1}
+.live{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;background:linear-gradient(transparent,rgba(4,24,14,.82));color:#fff;font-size:30px;font-weight:500;line-height:1.2;min-height:64px}
+.live small{display:block;font-size:14px;font-weight:300;opacity:.85;margin-top:4px}
+.msg{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:16px;color:#F3EBD8;text-align:center;padding:24px;font-size:17px;font-weight:300}
+.msg img{width:150px;height:150px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+button,select,input{font:inherit;font-size:16px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 18px}
+input{border-radius:12px}
+button{cursor:pointer;font-weight:400}
+button.go{background:var(--main);color:#F3EBD8;border-color:var(--main)}
+button.hot{background:var(--gold);color:#1A1406;border-color:var(--gold)}
+header button,header select{background:transparent;color:#F3EBD8;border-color:rgba(226,194,122,.55)}
+header select option{color:#14231B}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.say{background:var(--me);border-radius:14px;padding:12px 14px;min-height:88px;font-size:26px;line-height:1.35;border:1px solid var(--line);overflow-wrap:anywhere}
+.say:empty::before{content:attr(data-ph);color:var(--mute);font-size:16px;font-weight:300}
+.hint{font-size:14px;color:var(--mute);margin:10px 0 0;font-weight:300}
+.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:0 0 20px;padding:0;list-style:none}
+.steps li{background:var(--soft);border-radius:16px;padding:14px 16px;border:1px solid var(--line);font-weight:300}
+.steps b{display:block;font-weight:500;color:light-dark(#0F4A2C,var(--gold2));margin-bottom:2px}
+ul.signs{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+ul.signs li{background:var(--me);border:1px solid var(--line);border-radius:14px;padding:8px 10px;display:flex;gap:8px;align-items:center}
+ul.signs li b{font-weight:400;flex:1}
 ul.signs li input{flex:1;min-height:38px;padding:0 8px}
 ul.signs li span{font-size:13px;color:var(--mute);white-space:nowrap}
-ul.signs button{min-height:38px;padding:0 10px;font-size:14px}
+ul.signs button{min-height:38px;padding:0 12px;font-size:14px}
 .tag{font-size:12px;background:var(--soft);border-radius:6px;padding:2px 6px;color:var(--mute)}
-.big{position:fixed;inset:0;overflow:hidden;isolation:isolate;background:var(--deep);box-shadow:inset 0 0 0 14px var(--deep),inset 0 0 0 17px var(--thread);color:#fff;display:none;place-items:center;padding:32px;font-size:clamp(36px,8vw,96px);line-height:1.15;text-align:center;z-index:9;font-weight:700;overflow-wrap:anywhere}
+.big{position:fixed;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 30%,#16603A,var(--deep));box-shadow:inset 0 0 0 18px var(--deep),inset 0 0 0 19px rgba(226,194,122,.6);color:#FFFDF7;display:none;place-items:center;padding:36px;font-size:clamp(36px,8vw,96px);line-height:1.2;text-align:center;z-index:9;font-weight:500;overflow-wrap:anywhere}
 .big.on{display:grid}
-.big small{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));left:0;right:0;font-size:16px;font-weight:400;opacity:.85}
+.big small{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:0;right:0;font-size:15px;font-weight:300;opacity:.8;letter-spacing:.1em}
 details{margin-top:12px}
-summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:400}
 .lab{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute);flex:1 1 220px}
-.note{background:var(--me);border-radius:14px;padding:12px 14px;margin-top:16px;font-size:15px}
-footer{text-align:center;color:var(--mute);font-size:14px;padding:8px 16px 24px}
-.made{display:flex;justify-content:center;align-items:center;gap:12px;margin:0 0 10px;color:var(--ink);font-weight:500;line-height:1.3;text-align:start}
-.made img{width:44px;height:auto}
-.made b{display:block;color:light-dark(#8A5A0F,#FFB627)}
+.note{background:var(--soft);border-radius:16px;padding:14px 16px;margin-top:18px;font-size:15px;font-weight:300;border:1px solid var(--line)}
+footer{text-align:center;color:var(--mute);font-size:14px;font-weight:300;padding:10px 16px 28px}
+.made{display:flex;justify-content:center;align-items:center;gap:12px;margin:0 0 10px;color:var(--ink);line-height:1.3;text-align:start}
+.made img{width:40px;height:auto}
+.made b{display:block;font-weight:400;color:light-dark(#8A6418,var(--gold2))}
 [hidden]{display:none!important}
-header::before,.stage::before,.big::before{content:"";position:absolute;inset:-10%;z-index:-2;background:url(icons/cloth.jpg) center/cover;animation:sway 22s ease-in-out infinite alternate;pointer-events:none}
-header::after,.stage::after,.big::after{content:"";position:absolute;inset:-20%;z-index:-1;background:linear-gradient(115deg,transparent 35%,rgba(150,230,180,.10) 47%,rgba(255,255,255,.06) 50%,transparent 62%);animation:sheen 14s ease-in-out infinite;pointer-events:none}
-@keyframes sway{0%{transform:translate(0,0) scale(1.02) rotate(0deg)}50%{transform:translate(-2.5%,1.5%) scale(1.07) rotate(-.6deg)}100%{transform:translate(2%,-1.5%) scale(1.04) rotate(.5deg)}}
-@keyframes sheen{0%{transform:translateX(-45%)}100%{transform:translateX(45%)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<div class="brand"><img class="ring" src="icons/logo-ring.png" alt="" width="52" height="52"><h1><span class="vh">Sign Bridge · جسر التواصل</span><img id="word" class="word" src="icons/word-en.png" alt="" width="250" height="22"></h1></div>
+<div class="brand"><img src="icons/emblem.png" alt="" width="54" height="54"><h1><span class="en" lang="en">HANDS TO SOUL</span><span class="ar" lang="ar" dir="rtl">من اليد إلى الروح</span></h1></div>
 <div class="tools">
 <button class="ghost" id="uiLang" aria-label="Change app language">العربية</button>
 <label><span class="sr" data-t="showIn" style="display:none">Show meanings in</span>
@@ -107,7 +104,7 @@ header::after,.stage::after,.big::after{content:"";position:absolute;inset:-20%;
 <div class="stage">
 <video id="cam" playsinline muted class="mirror"></video>
 <canvas id="ov" class="ov mirror"></canvas>
-<div class="msg" id="msg"><img src="icons/logo-ring.png" alt="" width="120" height="120"><span id="msgT" data-t="msg0">Press “Start camera” and point it at the person signing.</span></div>
+<div class="msg" id="msg"><img src="icons/emblem.png" alt="" width="150" height="150"><span id="msgT" data-t="msg0">Press “Start camera” and point it at the person signing.</span></div>
 <div class="live" id="live" aria-live="polite"></div>
 </div>
 <div class="bar">
@@ -158,9 +155,9 @@ header::after,.stage::after,.big::after{content:"";position:absolute;inset:-20%;
 </details>
 </section>
 
-<div class="note" data-t="honest">Sign Bridge does not understand every sign language on its own. Sign languages differ by country (American ASL, Arabic and Saudi, Chinese CSL and others), and full sign-language translation is still a research problem. It recognises common gestures plus the signs you teach it. Speech and typing work in 12 languages.</div>
+<div class="note" data-t="honest">Hands to Soul does not understand every sign language on its own. Sign languages differ by country (American ASL, Arabic and Saudi, Chinese CSL and others), and full sign-language translation is still a research problem. It recognises common gestures plus the signs you teach it. Speech and typing work in 12 languages.</div>
 </div></main>
-<footer><div class="made"><img src="icons/saudi-emblem.png" alt="Emblem of Saudi Arabia" width="44" height="53"><div><b>Made in Saudi Arabia</b><span lang="ar">صُنع في المملكة العربية السعودية</span></div></div>Sign Bridge · جسر التواصل — <span data-t="foot">camera images never leave your device</span></footer>
+<footer><div class="made"><img src="icons/saudi-emblem.png" alt="Emblem of Saudi Arabia" width="44" height="53"><div><b>Made in Saudi Arabia</b><span lang="ar">صُنع في المملكة العربية السعودية</span></div></div>Hands to Soul · من اليد إلى الروح — <span data-t="foot">camera images never leave your device</span></footer>
 
 <div class="big" id="big" role="dialog" aria-label="Message"><span id="bigT"></span><small data-t="tapClose">Tap to close</small></div>
 
@@ -186,7 +183,7 @@ const BUILT=[
 ];
 
 // ---------- app text (English / Arabic) ----------
-const T={ar:{showIn:'عرض المعاني بـ',install:'تثبيت التطبيق',s1t:'١ – وجّه الكاميرا',s1:'شغّل الكاميرا ووجّهها نحو الشخص الذي يستخدم الإشارة.',s2t:'٢ – اقرأ إشاراتهم',s2:'كل إشارة يثبّتها تظهر كلمات بلغتك.',s3t:'٣ – ردّ عليهم',s3:'تكلّم أو اكتب، ثم اضغط «اعرضها لهم بخط كبير».',msg0:'اضغط «تشغيل الكاميرا» ووجّهها نحو الشخص.',start:'تشغيل الكاميرا',restart:'إعادة تشغيل الكاميرا',flip:'تبديل الكاميرا',speak:'🔊 اقرأ بصوت',undo:'تراجع',clear:'مسح',holdHint:'ثبّت الإشارة نصف ثانية تقريبًا لتُضاف. الأفضل مع إضاءة جيدة واليدان ظاهرتان بالكامل.',themH:'إشاراتهم',themPh:'تظهر الإشارات المفهومة هنا…',meH:'كلامي',mePh:'اضغط «تكلّم» أو اكتب بالأسفل، ثم اعرضه لهم.',talk:'🎤 تكلّم',stop:'■ إيقاف',showBig:'اعرضها لهم بخط كبير',typePh:'…أو اكتب رسالة',add:'إضافة',knowH:'الإشارات التي يعرفها التطبيق',knowHint:'بعض الإيماءات الشائعة مضمّنة. لكل بلد لغة إشارة خاصة، لذا الأفضل أن يعلّم صديقك التطبيق إشاراته: اكتب معناها، اضغط «تسجيل»، ويثبّت الإشارة ثانيتين. سجّل كل إشارة ٢–٣ مرات.',record:'⏺ تسجيل إشارة',renameHint:'نصيحة: غيّر لغة المعاني بالأعلى لتكتب اسم الإشارة بلغة أخرى أيضًا.',saveH:'حفظ إشاراتك أو مشاركتها',exp:'تنزيل ملف الإشارات',imp:'تحميل ملف إشارات',wipe:'حذف كل الإشارات المعلَّمة',sure:'اضغط مرة أخرى للتأكيد',saveHint:'الإشارات المعلَّمة محفوظة على هذا الجهاز فقط. نزّل الملف لنقلها لجهاز آخر أو مشاركتها.',honest:'جسر التواصل لا يفهم كل لغات الإشارة وحده. لغات الإشارة تختلف من بلد لآخر (الأمريكية، العربية والسعودية، الصينية وغيرها)، والترجمة الكاملة للغة الإشارة ما زالت قيد البحث. يتعرّف التطبيق على الإيماءات الشائعة والإشارات التي تعلّمه إياها. الكلام والكتابة يعملان بـ١٢ لغة.',foot:'صور الكاميرا لا تغادر جهازك أبدًا',tapClose:'اضغط للإغلاق',meaning:'المعنى',builtin:'مضمّنة',taught:'معلَّمة',samples:'عيّنات',loading:'جارٍ تحميل متتبّع اليد… (أول مرة حوالي ١٠ ميغابايت)',asking:'جارٍ طلب إذن الكاميرا…',notRec:'اليد ظاهرة — الإشارة غير معروفة',hold:'ثبّت',ready:'استعد…',holdSign:'ثبّت إشارة',recording:'جارٍ التسجيل',frames:'إطار',noHands:'لم تظهر يد — حاول مرة أخرى واليدان ظاهرتان.',saved:'تم الحفظ',again:'سجّلها مرة أو مرتين إضافيتين لدقة أعلى',camFirst:'شغّل الكاميرا أولًا.',noSR:'الإدخال الصوتي غير مدعوم في هذا المتصفح — اكتب بدلًا منه (Chrome هو الأفضل).',needHttps:'الكاميرا تحتاج فتح التطبيق عبر https.',badFile:'تعذّرت قراءة هذا الملف.',del:'حذف'}};
+const T={ar:{showIn:'عرض المعاني بـ',install:'تثبيت التطبيق',s1t:'١ – وجّه الكاميرا',s1:'شغّل الكاميرا ووجّهها نحو الشخص الذي يستخدم الإشارة.',s2t:'٢ – اقرأ إشاراتهم',s2:'كل إشارة يثبّتها تظهر كلمات بلغتك.',s3t:'٣ – ردّ عليهم',s3:'تكلّم أو اكتب، ثم اضغط «اعرضها لهم بخط كبير».',msg0:'اضغط «تشغيل الكاميرا» ووجّهها نحو الشخص.',start:'تشغيل الكاميرا',restart:'إعادة تشغيل الكاميرا',flip:'تبديل الكاميرا',speak:'🔊 اقرأ بصوت',undo:'تراجع',clear:'مسح',holdHint:'ثبّت الإشارة نصف ثانية تقريبًا لتُضاف. الأفضل مع إضاءة جيدة واليدان ظاهرتان بالكامل.',themH:'إشاراتهم',themPh:'تظهر الإشارات المفهومة هنا…',meH:'كلامي',mePh:'اضغط «تكلّم» أو اكتب بالأسفل، ثم اعرضه لهم.',talk:'🎤 تكلّم',stop:'■ إيقاف',showBig:'اعرضها لهم بخط كبير',typePh:'…أو اكتب رسالة',add:'إضافة',knowH:'الإشارات التي يعرفها التطبيق',knowHint:'بعض الإيماءات الشائعة مضمّنة. لكل بلد لغة إشارة خاصة، لذا الأفضل أن يعلّم صديقك التطبيق إشاراته: اكتب معناها، اضغط «تسجيل»، ويثبّت الإشارة ثانيتين. سجّل كل إشارة ٢–٣ مرات.',record:'⏺ تسجيل إشارة',renameHint:'نصيحة: غيّر لغة المعاني بالأعلى لتكتب اسم الإشارة بلغة أخرى أيضًا.',saveH:'حفظ إشاراتك أو مشاركتها',exp:'تنزيل ملف الإشارات',imp:'تحميل ملف إشارات',wipe:'حذف كل الإشارات المعلَّمة',sure:'اضغط مرة أخرى للتأكيد',saveHint:'الإشارات المعلَّمة محفوظة على هذا الجهاز فقط. نزّل الملف لنقلها لجهاز آخر أو مشاركتها.',honest:'من اليد إلى الروح لا يفهم كل لغات الإشارة وحده. لغات الإشارة تختلف من بلد لآخر (الأمريكية، العربية والسعودية، الصينية وغيرها)، والترجمة الكاملة للغة الإشارة ما زالت قيد البحث. يتعرّف التطبيق على الإيماءات الشائعة والإشارات التي تعلّمه إياها. الكلام والكتابة يعملان بـ١٢ لغة.',foot:'صور الكاميرا لا تغادر جهازك أبدًا',tapClose:'اضغط للإغلاق',meaning:'المعنى',builtin:'مضمّنة',taught:'معلَّمة',samples:'عيّنات',loading:'جارٍ تحميل متتبّع اليد… (أول مرة حوالي ١٠ ميغابايت)',asking:'جارٍ طلب إذن الكاميرا…',notRec:'اليد ظاهرة — الإشارة غير معروفة',hold:'ثبّت',ready:'استعد…',holdSign:'ثبّت إشارة',recording:'جارٍ التسجيل',frames:'إطار',noHands:'لم تظهر يد — حاول مرة أخرى واليدان ظاهرتان.',saved:'تم الحفظ',again:'سجّلها مرة أو مرتين إضافيتين لدقة أعلى',camFirst:'شغّل الكاميرا أولًا.',noSR:'الإدخال الصوتي غير مدعوم في هذا المتصفح — اكتب بدلًا منه (Chrome هو الأفضل).',needHttps:'الكاميرا تحتاج فتح التطبيق عبر https.',badFile:'تعذّرت قراءة هذا الملف.',del:'حذف'}};
 const EN={start:'Start camera',restart:'Restart camera',stop:'■ Stop',talk:'🎤 Talk',sure:'Tap again to confirm',wipe:'Delete all taught signs',meaning:'Meaning',builtin:'built-in',taught:'taught',samples:'samples',loading:'Loading hand tracker… (first time about 10 MB)',asking:'Asking for camera…',notRec:'Hand seen — sign not recognised',hold:'hold',ready:'Get ready…',holdSign:'Hold the sign',recording:'Recording',frames:'frames',noHands:'No hands seen — try again with hands in view.',saved:'Saved',again:'Record it 1–2 more times for better accuracy',camFirst:'Start the camera first.',noSR:'Voice typing is not supported in this browser — please type instead (Chrome works best).',needHttps:'The camera needs the app opened over https.',badFile:'That file could not be read.',del:'Delete'};
 document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]??=e.textContent);
 document.querySelectorAll('[data-tp]').forEach(e=>EN[e.dataset.tp]??=(e.dataset.ph||e.placeholder));
@@ -196,7 +193,7 @@ const navLang=(navigator.language||'en').slice(0,2);
 let lang=store.get('sb.lang',LNAME[navLang]?navLang:'en');
 const t=k=>(ui==='ar'&&T.ar[k])||EN[k]||k;
 function applyUI(){
- document.documentElement.lang=ui;document.documentElement.dir=ui==='ar'?'rtl':'ltr';$('word').src=ui==='ar'?'icons/word-ar.png':'icons/word-en.png';$('word').width=ui==='ar'?187:250;$('word').height=ui==='ar'?40:22;
+ document.documentElement.lang=ui;document.documentElement.dir=ui==='ar'?'rtl':'ltr';
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
  document.querySelectorAll('[data-tp]').forEach(e=>{if(e.dataset.ph!=null)e.dataset.ph=t(e.dataset.tp);else e.placeholder=t(e.dataset.tp)});
  $('uiLang').textContent=ui==='ar'?'English':'العربية';
