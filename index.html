@@ -68,6 +68,13 @@ ul.signs button{min-height:38px;padding:0 12px;font-size:14px}
 .tag{font-size:12px;background:var(--soft);border-radius:6px;padding:2px 6px;color:var(--mute)}
 .big{position:fixed;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 30%,#16603A,var(--deep));box-shadow:inset 0 0 0 18px var(--deep),inset 0 0 0 19px rgba(226,194,122,.6);color:#FFFDF7;display:none;place-items:center;padding:36px;font-size:clamp(36px,8vw,96px);line-height:1.2;text-align:center;z-index:9;font-weight:500;overflow-wrap:anywhere}
 .big.on{display:grid}
+.big em{display:block;font-style:normal;font-size:clamp(18px,3.2vw,30px);font-weight:300;opacity:.75;margin-top:26px;letter-spacing:.02em}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;margin-top:12px;scrollbar-width:none}
+.cats button{flex:none;min-height:40px;font-size:15px}
+.cats button[aria-pressed=true]{background:var(--main);color:#F3EBD8;border-color:var(--main)}
+.phr{display:grid;gap:8px;margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))}
+.phr button{border-radius:14px;min-height:56px;padding:8px 14px;text-align:start;line-height:1.3;background:var(--me)}
+.phr button small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
 .big small{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:0;right:0;font-size:15px;font-weight:300;opacity:.8;letter-spacing:.1em}
 details{margin-top:12px}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:400}
@@ -136,6 +143,17 @@ footer{text-align:center;color:var(--mute);font-size:14px;font-weight:300;paddin
 </div>
 </div>
 
+<section style="margin-top:16px" id="phrases">
+<h2 data-t="phrH">Quick phrases</h2>
+<p class="hint" data-t="phrHint">Tap a phrase to show it big and read it aloud in the other person's language.</p>
+<div class="bar">
+<label class="lab"><span data-t="phrFrom">I read</span><select id="pFrom"></select></label>
+<label class="lab"><span data-t="phrTo">Show them in</span><select id="pTo"></select></label>
+</div>
+<div class="cats" id="cats" role="toolbar"></div>
+<div class="phr" id="phr"></div>
+</section>
+
 <section style="margin-top:16px">
 <h2 data-t="knowH">Signs the app knows</h2>
 <p class="hint" data-t="knowHint">A few common gestures are built in. Every country has its own sign language, so the best way is to let your friend teach the app their own signs: type what it means, tap Record, and they hold the sign for 2 seconds. Record each sign 2–3 times.</p>
@@ -159,7 +177,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;font-weight:300;paddin
 </div></main>
 <footer><div class="made"><img src="icons/saudi-emblem.png" alt="Emblem of Saudi Arabia" width="44" height="53"><div><b>Made in Saudi Arabia</b><span lang="ar">صُنع في المملكة العربية السعودية</span></div></div>Hands to Soul · من اليد إلى الروح — <span data-t="foot">camera images never leave your device</span></footer>
 
-<div class="big" id="big" role="dialog" aria-label="Message"><span id="bigT"></span><small data-t="tapClose">Tap to close</small></div>
+<div class="big" id="big" role="dialog" aria-label="Message"><div><span id="bigT"></span><em id="bigS"></em></div><small data-t="tapClose">Tap to close</small></div>
 
 <script type="module">
 {
@@ -180,11 +198,20 @@ const BUILT=[
  {id:'b-peace',names:N('Peace / Two','سلام / اثنان','和平 / 二','Paz / Dos','Paix / Deux','Мир / Два','平和 / 二','평화 / 둘','शांति / दो','Paz / Dois','Frieden / Zwei','Barış / İki')},
  {id:'b-ok',names:N('OK','حسنًا','好的','Vale','D’accord','Окей','オーケー','알겠어요','ठीक है','Tudo bem','Okay','Tamam')},
  {id:'b-point',names:N('You / That','أنت / ذلك','你 / 那个','Tú / Eso','Toi / Ça','Ты / Это','あなた / それ','너 / 저것','तुम / वह','Você / Isso','Du / Das','Sen / Şu')},
+ {id:'b-three',names:N('Three','ثلاثة','三','Tres','Trois','Три','三','셋','तीन','Três','Drei','Üç')},
+ {id:'b-four',names:N('Four','أربعة','四','Cuatro','Quatre','Четыре','四','넷','चार','Quatro','Vier','Dört')},
+ {id:'b-call',names:N('Call me / Phone','اتصل بي / هاتف','给我打电话 / 电话','Llámame / Teléfono','Appelle-moi / Téléphone','Позвони мне / Телефон','電話して / 電話','전화해 / 전화','मुझे फ़ोन करो / फ़ोन','Me liga / Telefone','Ruf mich an / Telefon','Beni ara / Telefon')},
+ {id:'b-great',names:N('Excellent!','ممتاز!','太棒了！','¡Excelente!','Excellent !','Отлично!','最高！','최고예요!','बहुत बढ़िया!','Excelente!','Ausgezeichnet!','Mükemmel!')},
+ {id:'b-n6',names:N('Six','ستة','六','Seis','Six','Шесть','六','여섯','छह','Seis','Sechs','Altı')},
+ {id:'b-n7',names:N('Seven','سبعة','七','Siete','Sept','Семь','七','일곱','सात','Sete','Sieben','Yedi')},
+ {id:'b-n8',names:N('Eight','ثمانية','八','Ocho','Huit','Восемь','八','여덟','आठ','Oito','Acht','Sekiz')},
+ {id:'b-n9',names:N('Nine','تسعة','九','Nueve','Neuf','Девять','九','아홉','नौ','Nove','Neun','Dokuz')},
+ {id:'b-n10',names:N('Ten','عشرة','十','Diez','Dix','Десять','十','열','दस','Dez','Zehn','On')},
 ];
 
 // ---------- app text (English / Arabic) ----------
-const T={ar:{showIn:'عرض المعاني بـ',install:'تثبيت التطبيق',s1t:'١ – وجّه الكاميرا',s1:'شغّل الكاميرا ووجّهها نحو الشخص الذي يستخدم الإشارة.',s2t:'٢ – اقرأ إشاراتهم',s2:'كل إشارة يثبّتها تظهر كلمات بلغتك.',s3t:'٣ – ردّ عليهم',s3:'تكلّم أو اكتب، ثم اضغط «اعرضها لهم بخط كبير».',msg0:'اضغط «تشغيل الكاميرا» ووجّهها نحو الشخص.',start:'تشغيل الكاميرا',restart:'إعادة تشغيل الكاميرا',flip:'تبديل الكاميرا',speak:'🔊 اقرأ بصوت',undo:'تراجع',clear:'مسح',holdHint:'ثبّت الإشارة نصف ثانية تقريبًا لتُضاف. الأفضل مع إضاءة جيدة واليدان ظاهرتان بالكامل.',themH:'إشاراتهم',themPh:'تظهر الإشارات المفهومة هنا…',meH:'كلامي',mePh:'اضغط «تكلّم» أو اكتب بالأسفل، ثم اعرضه لهم.',talk:'🎤 تكلّم',stop:'■ إيقاف',showBig:'اعرضها لهم بخط كبير',typePh:'…أو اكتب رسالة',add:'إضافة',knowH:'الإشارات التي يعرفها التطبيق',knowHint:'بعض الإيماءات الشائعة مضمّنة. لكل بلد لغة إشارة خاصة، لذا الأفضل أن يعلّم صديقك التطبيق إشاراته: اكتب معناها، اضغط «تسجيل»، ويثبّت الإشارة ثانيتين. سجّل كل إشارة ٢–٣ مرات.',record:'⏺ تسجيل إشارة',renameHint:'نصيحة: غيّر لغة المعاني بالأعلى لتكتب اسم الإشارة بلغة أخرى أيضًا.',saveH:'حفظ إشاراتك أو مشاركتها',exp:'تنزيل ملف الإشارات',imp:'تحميل ملف إشارات',wipe:'حذف كل الإشارات المعلَّمة',sure:'اضغط مرة أخرى للتأكيد',saveHint:'الإشارات المعلَّمة محفوظة على هذا الجهاز فقط. نزّل الملف لنقلها لجهاز آخر أو مشاركتها.',honest:'من اليد إلى الروح لا يفهم كل لغات الإشارة وحده. لغات الإشارة تختلف من بلد لآخر (الأمريكية، العربية والسعودية، الصينية وغيرها)، والترجمة الكاملة للغة الإشارة ما زالت قيد البحث. يتعرّف التطبيق على الإيماءات الشائعة والإشارات التي تعلّمه إياها. الكلام والكتابة يعملان بـ١٢ لغة.',foot:'صور الكاميرا لا تغادر جهازك أبدًا',tapClose:'اضغط للإغلاق',meaning:'المعنى',builtin:'مضمّنة',taught:'معلَّمة',samples:'عيّنات',loading:'جارٍ تحميل متتبّع اليد… (أول مرة حوالي ١٠ ميغابايت)',asking:'جارٍ طلب إذن الكاميرا…',notRec:'اليد ظاهرة — الإشارة غير معروفة',hold:'ثبّت',ready:'استعد…',holdSign:'ثبّت إشارة',recording:'جارٍ التسجيل',frames:'إطار',noHands:'لم تظهر يد — حاول مرة أخرى واليدان ظاهرتان.',saved:'تم الحفظ',again:'سجّلها مرة أو مرتين إضافيتين لدقة أعلى',camFirst:'شغّل الكاميرا أولًا.',noSR:'الإدخال الصوتي غير مدعوم في هذا المتصفح — اكتب بدلًا منه (Chrome هو الأفضل).',needHttps:'الكاميرا تحتاج فتح التطبيق عبر https.',badFile:'تعذّرت قراءة هذا الملف.',del:'حذف'}};
-const EN={start:'Start camera',restart:'Restart camera',stop:'■ Stop',talk:'🎤 Talk',sure:'Tap again to confirm',wipe:'Delete all taught signs',meaning:'Meaning',builtin:'built-in',taught:'taught',samples:'samples',loading:'Loading hand tracker… (first time about 10 MB)',asking:'Asking for camera…',notRec:'Hand seen — sign not recognised',hold:'hold',ready:'Get ready…',holdSign:'Hold the sign',recording:'Recording',frames:'frames',noHands:'No hands seen — try again with hands in view.',saved:'Saved',again:'Record it 1–2 more times for better accuracy',camFirst:'Start the camera first.',noSR:'Voice typing is not supported in this browser — please type instead (Chrome works best).',needHttps:'The camera needs the app opened over https.',badFile:'That file could not be read.',del:'Delete'};
+const T={ar:{showIn:'عرض المعاني بـ',install:'تثبيت التطبيق',s1t:'١ – وجّه الكاميرا',s1:'شغّل الكاميرا ووجّهها نحو الشخص الذي يستخدم الإشارة.',s2t:'٢ – اقرأ إشاراتهم',s2:'كل إشارة يثبّتها تظهر كلمات بلغتك.',s3t:'٣ – ردّ عليهم',s3:'تكلّم أو اكتب، ثم اضغط «اعرضها لهم بخط كبير».',msg0:'اضغط «تشغيل الكاميرا» ووجّهها نحو الشخص.',start:'تشغيل الكاميرا',restart:'إعادة تشغيل الكاميرا',flip:'تبديل الكاميرا',speak:'🔊 اقرأ بصوت',undo:'تراجع',clear:'مسح',holdHint:'ثبّت الإشارة نصف ثانية تقريبًا لتُضاف. الأفضل مع إضاءة جيدة واليدان ظاهرتان بالكامل.',themH:'إشاراتهم',themPh:'تظهر الإشارات المفهومة هنا…',meH:'كلامي',mePh:'اضغط «تكلّم» أو اكتب بالأسفل، ثم اعرضه لهم.',talk:'🎤 تكلّم',stop:'■ إيقاف',showBig:'اعرضها لهم بخط كبير',typePh:'…أو اكتب رسالة',add:'إضافة',knowH:'الإشارات التي يعرفها التطبيق',knowHint:'بعض الإيماءات الشائعة مضمّنة. لكل بلد لغة إشارة خاصة، لذا الأفضل أن يعلّم صديقك التطبيق إشاراته: اكتب معناها، اضغط «تسجيل»، ويثبّت الإشارة ثانيتين. سجّل كل إشارة ٢–٣ مرات.',record:'⏺ تسجيل إشارة',renameHint:'نصيحة: غيّر لغة المعاني بالأعلى لتكتب اسم الإشارة بلغة أخرى أيضًا.',saveH:'حفظ إشاراتك أو مشاركتها',exp:'تنزيل ملف الإشارات',imp:'تحميل ملف إشارات',wipe:'حذف كل الإشارات المعلَّمة',sure:'اضغط مرة أخرى للتأكيد',saveHint:'الإشارات المعلَّمة محفوظة على هذا الجهاز فقط. نزّل الملف لنقلها لجهاز آخر أو مشاركتها.',honest:'من اليد إلى الروح لا يفهم كل لغات الإشارة وحده. لغات الإشارة تختلف من بلد لآخر (الأمريكية، العربية والسعودية، الصينية وغيرها)، والترجمة الكاملة للغة الإشارة ما زالت قيد البحث. يتعرّف التطبيق على الإيماءات الشائعة والإشارات التي تعلّمه إياها. الكلام والكتابة يعملان بـ١٢ لغة.',foot:'صور الكاميرا لا تغادر جهازك أبدًا',tapClose:'اضغط للإغلاق',meaning:'المعنى',builtin:'مضمّنة',taught:'معلَّمة',samples:'عيّنات',loading:'جارٍ تحميل متتبّع اليد… (أول مرة حوالي ١٠ ميغابايت)',asking:'جارٍ طلب إذن الكاميرا…',notRec:'اليد ظاهرة — الإشارة غير معروفة',hold:'ثبّت',ready:'استعد…',holdSign:'ثبّت إشارة',recording:'جارٍ التسجيل',frames:'إطار',noHands:'لم تظهر يد — حاول مرة أخرى واليدان ظاهرتان.',saved:'تم الحفظ',again:'سجّلها مرة أو مرتين إضافيتين لدقة أعلى',camFirst:'شغّل الكاميرا أولًا.',noSR:'الإدخال الصوتي غير مدعوم في هذا المتصفح — اكتب بدلًا منه (Chrome هو الأفضل).',needHttps:'الكاميرا تحتاج فتح التطبيق عبر https.',badFile:'تعذّرت قراءة هذا الملف.',del:'حذف',pack:'حزمة',phrH:'عبارات سريعة',phrHint:'اضغط على عبارة لتظهر بخط كبير وتُقرأ بصوت بلغة الطرف الآخر.',phrFrom:'أقرأ بـ',phrTo:'اعرضها لهم بـ'}};
+const EN={start:'Start camera',restart:'Restart camera',stop:'■ Stop',talk:'🎤 Talk',sure:'Tap again to confirm',wipe:'Delete all taught signs',meaning:'Meaning',builtin:'built-in',taught:'taught',samples:'samples',loading:'Loading hand tracker… (first time about 10 MB)',asking:'Asking for camera…',notRec:'Hand seen — sign not recognised',hold:'hold',ready:'Get ready…',holdSign:'Hold the sign',recording:'Recording',frames:'frames',noHands:'No hands seen — try again with hands in view.',saved:'Saved',again:'Record it 1–2 more times for better accuracy',camFirst:'Start the camera first.',noSR:'Voice typing is not supported in this browser — please type instead (Chrome works best).',needHttps:'The camera needs the app opened over https.',badFile:'That file could not be read.',del:'Delete',pack:'pack'};
 document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]??=e.textContent);
 document.querySelectorAll('[data-tp]').forEach(e=>EN[e.dataset.tp]??=(e.dataset.ph||e.placeholder));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
@@ -214,10 +241,12 @@ let taught=store.get('sb.signs',[]).filter(s=>s&&s.names&&Array.isArray(s.sample
 const save=()=>store.set('sb.signs',taught);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const word=s=>s.names[lang]||s.names.en||Object.values(s.names).find(Boolean)||'?';
-const findSign=id=>id.startsWith('b-')?BUILT.find(b=>b.id===id):taught.find(x=>x.id===id);
+let PACK=[];
+const findSign=id=>id.startsWith('b-')?BUILT.find(b=>b.id===id):(taught.find(x=>x.id===id)||PACK.find(x=>x.id===id));
 function renderMeaningLabel(){$('meanLab').textContent=`${t('meaning')} (${LNAME[lang]})`;setDir($('tName'),lang)}
 function renderList(){
  $('list').innerHTML=BUILT.map(s=>`<li><b>${esc(word(s))}</b><span class="tag">${t('builtin')}</span></li>`).join('')+
+ PACK.map(s=>`<li><b>${esc(word(s))}</b><span class="tag">${t('pack')}</span></li>`).join('')+
  taught.map((s,i)=>`<li><input data-i="${i}" value="${esc(s.names[lang]||'')}" placeholder="${esc(word(s))}" aria-label="${t('meaning')} ${LNAME[lang]}" dir="${RTL.has(lang)?'rtl':'ltr'}"><span>${s.samples.length} ${t('samples')}</span><button data-del="${i}" aria-label="${t('del')}">✕</button></li>`).join('');
 }
 $('list').addEventListener('click',e=>{const i=e.target.dataset.del;if(i!=null){taught.splice(+i,1);save();renderList()}});
@@ -241,6 +270,13 @@ function shape(h){
  return {f,thumb,sc,h};
 }
 function builtin(hands){
+ if(hands.length===2){
+  const a=shape(hands[0]),b=shape(hands[1]),cnt=x=>x.f.filter(Boolean).length+(x.thumb?1:0);
+  const up=x=>x.f.every(v=>!v)&&x.thumb&&x.h[4].y-x.h[0].y<-0.6*x.sc;
+  if(up(a)&&up(b))return 'b-great';
+  const total=cnt(a)+cnt(b);
+  return total>=6?'b-n'+total:null;
+ }
  if(hands.length!==1)return null;
  const {f,thumb,sc,h}=shape(hands[0]),n=f.filter(Boolean).length;
  if(d(h[4],h[8])<0.3*sc&&f[1]&&f[2]&&f[3])return 'b-ok';
@@ -248,6 +284,9 @@ function builtin(hands){
  if(f[0]&&!f[1]&&!f[2]&&f[3]&&thumb)return 'b-ily';
  if(f[0]&&f[1]&&!f[2]&&!f[3])return 'b-peace';
  if(f[0]&&!f[1]&&!f[2]&&!f[3]&&!thumb)return 'b-point';
+ if(f[0]&&f[1]&&f[2]&&!f[3]&&!thumb)return 'b-three';
+ if(n===4&&!thumb)return 'b-four';
+ if(!f[0]&&!f[1]&&!f[2]&&f[3]&&thumb)return 'b-call';
  if(n===0&&thumb){const dy=h[4].y-h[0].y;if(dy<-0.6*sc)return 'b-yes';if(dy>0.3*sc)return 'b-no'}
  return null;
 }
@@ -264,13 +303,14 @@ function feat(hands){
 }
 function knn(v){
  const best=[];
- taught.forEach((s,si)=>{for(const x of s.samples){if(x[0]!==v[0]||x.length!==v.length)continue;let q=0;for(let i=1;i<v.length;i++){const z=v[i]-x[i];q+=z*z}best.push([Math.sqrt(q/v.length),si])}});
+ const pool=taught.concat(PACK);
+ pool.forEach((s,si)=>{for(const x of s.samples){if(x[0]!==v[0]||x.length!==v.length)continue;let q=0;for(let i=1;i<v.length;i++){const z=v[i]-x[i];q+=z*z}best.push([Math.sqrt(q/v.length),si])}});
  if(!best.length)return null;
  best.sort((a,b)=>a[0]-b[0]);
  const top=best.slice(0,5),votes={};
  for(const[dist,si]of top)votes[si]=(votes[si]||0)+1/(dist+0.05);
  const si=+Object.entries(votes).sort((a,b)=>b[1]-a[1])[0][0];
- return top[0][0]<0.32?si:null;
+ return top[0][0]<0.32?pool[si]:null;
 }
 
 // ---------- camera + model ----------
@@ -331,10 +371,10 @@ function loop(){
   }else{
    emptyN=0;
    const k=knn(feat(hands));
-   const id=k!=null?taught[k].id:builtin(hands);
+   const id=k?k.id:builtin(hands);
    if(id===cand)candN++;else{cand=id;candN=1}
    const s=id&&findSign(id);
-   if(s)live(word(s),`${t(k!=null?'taught':'builtin')} · ${t('hold')} ${Math.min(100,Math.round(candN/HOLD*100))}%`);else live('',t('notRec'));
+   if(s)live(word(s),`${t(k?(k.pack?'pack':'taught'):'builtin')} · ${t('hold')} ${Math.min(100,Math.round(candN/HOLD*100))}%`);else live('',t('notRec'));
    if(id&&candN===HOLD&&id!==lastAdded){them.push(id);lastAdded=id;renderThem();navigator.vibrate?.(30)}
   }
  }
@@ -379,7 +419,7 @@ $('mic').onclick=()=>{
 };
 $('clearMe').onclick=()=>{$('me').textContent=''};
 $('typeF').addEventListener('submit',e=>{e.preventDefault();const s=$('typed').value.trim();if(!s)return;$('me').textContent=s;$('typed').value='';$('me').dir=/[\u0590-\u08FF]/.test(s)?'rtl':'ltr'});
-$('show').onclick=()=>{const s=$('me').textContent.trim();if(!s)return;$('bigT').textContent=s;$('big').dir=$('me').dir;$('big').classList.add('on');document.documentElement.requestFullscreen?.().catch(()=>{})};
+$('show').onclick=()=>{const s=$('me').textContent.trim();if(!s)return;$('bigT').textContent=s;$('bigS').textContent='';$('big').dir=$('me').dir;$('big').classList.add('on');document.documentElement.requestFullscreen?.().catch(()=>{})};
 $('big').onclick=()=>{$('big').classList.remove('on');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
 addEventListener('keydown',e=>{if(e.key==='Escape')$('big').classList.remove('on')});
 
@@ -408,6 +448,40 @@ let deferred=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('install').hidden=false});
 $('install').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('install').hidden=true};
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+// ---------- sign packs (built-in recorded signs, packs/index.json) ----------
+fetch('packs/index.json').then(r=>r.ok?r.json():{packs:[]}).then(async j=>{
+ for(const f of j.packs||[]){
+  try{const p=await (await fetch('packs/'+f)).json();
+   for(const x of p.signs||[])if(x&&x.names&&Array.isArray(x.samples))PACK.push({id:'p-'+(x.id||PACK.length),names:x.names,samples:x.samples,pack:true});
+  }catch{}
+ }
+ renderList();
+}).catch(()=>{});
+
+// ---------- quick phrases ----------
+let PH=null,cat=store.get('sb.cat','greet');
+const pFrom=$('pFrom'),pTo=$('pTo');
+pFrom.innerHTML=pTo.innerHTML=LANGS.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join('');
+pFrom.value=store.get('sb.pFrom',ui);pTo.value=store.get('sb.pTo',lang!==pFrom.value?lang:(ui==='ar'?'en':'ar'));
+function renderPhrases(){
+ if(!PH)return;
+ const f=pFrom.value,to=pTo.value;
+ $('cats').innerHTML=PH.categories.map(c=>`<button type="button" data-c="${c.id}" aria-pressed="${c.id===cat}" lang="${f}">${esc(c.name[f]||c.name.en)}</button>`).join('');
+ const c=PH.categories.find(x=>x.id===cat)||PH.categories[0];
+ $('phr').innerHTML=c.items.map((x,i)=>`<button type="button" data-i="${i}" dir="${RTL.has(f)?'rtl':'ltr'}"><span lang="${f}">${esc(x[f])}</span>${to!==f?`<small lang="${to}" dir="${RTL.has(to)?'rtl':'ltr'}">${esc(x[to])}</small>`:''}</button>`).join('');
+}
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;store.set('sb.cat',cat);renderPhrases()});
+$('phr').addEventListener('click',e=>{
+ const b=e.target.closest('[data-i]');if(!b)return;
+ const c=PH.categories.find(x=>x.id===cat)||PH.categories[0],x=c.items[+b.dataset.i],f=pFrom.value,to=pTo.value;
+ $('bigT').textContent=x[to];$('bigT').lang=to;$('big').dir=RTL.has(to)?'rtl':'ltr';
+ $('bigS').textContent=to!==f?x[f]:'';$('bigS').dir=RTL.has(f)?'rtl':'ltr';
+ $('big').classList.add('on');speak(x[to],LVOICE[to]);
+});
+pFrom.onchange=()=>{store.set('sb.pFrom',pFrom.value);renderPhrases()};
+pTo.onchange=()=>{store.set('sb.pTo',pTo.value);renderPhrases()};
+fetch('data/phrases.json').then(r=>r.json()).then(j=>{PH=j;renderPhrases()}).catch(()=>{$('phrases').hidden=true});
 
 applyUI();
 }

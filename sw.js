@@ -1,6 +1,6 @@
 // Hands to Soul service worker: lets the app open offline after the first visit.
-const CACHE='hands-to-soul-v2';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/saudi-emblem.png', 'icons/emblem.png'];
+const CACHE='hands-to-soul-v3';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/saudi-emblem.png', 'icons/emblem.png', 'data/phrases.json', 'packs/index.json'];
 // Hand-tracking library, model and fonts: cached the first time they load.
 const RUNTIME = [/\/lib\//, /\/models\//, /^https:\/\/fonts\.(googleapis|gstatic)\.com\//];
 
