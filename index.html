@@ -203,7 +203,7 @@ function applyUI(){
 }
 
 // ---------- language pickers ----------
-$('lang').innerHTML=LANGS.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join('');
+$('lang').innerHTML=LANGS.map(l=>`<option value="${l[0]}">🌐 ${l[1]}</option>`).join('');
 $('micLang').innerHTML=LANGS.map(l=>`<option value="${l[2]}">🎤 ${l[1]}</option>`).join('');
 $('lang').value=lang;$('micLang').value=store.get('sb.mic',LVOICE[lang]);
 const setDir=(el,code)=>el.dir=RTL.has(code.slice(0,2))?'rtl':'ltr';
