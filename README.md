@@ -6,8 +6,8 @@
 <b>تطبيق يساعد السامعين والصم على التواصل وجهًا لوجه.</b></p>
 
 <p align="center">
-<a href="https://salahalghamdi.github.io/sign-bridge/"><b>▶ Open the app · افتح التطبيق</b></a> ·
-<a href="https://salahalghamdi.github.io/sign-bridge/guide.html"><b>📖 Step-by-step guide · دليل الخطوات</b></a> ·
+<a href="https://drsalahalghamdi.github.io/sign-bridge/"><b>▶ Open the app · افتح التطبيق</b></a> ·
+<a href="https://drsalahalghamdi.github.io/sign-bridge/guide.html"><b>📖 Step-by-step guide · دليل الخطوات</b></a> ·
 <a href="presentation/Sign-Bridge-Presentation.pdf"><b>Presentation · العرض</b></a> ·
 <a href="../../issues/new"><b>💬 Share your opinion · شاركنا رأيك</b></a>
 </p>
@@ -34,7 +34,7 @@ Languages: English, العربية, 中文, Español, Français, Русский,
 </p>
 
 ### Try it now
-Open **https://salahalghamdi.github.io/sign-bridge/** on a phone or laptop and press **Start camera**.
+Open **https://drsalahalghamdi.github.io/sign-bridge/** on a phone or laptop and press **Start camera**.
 
 - **iPhone:** Safari › Share › **Add to Home Screen**
 - **Android:** Chrome › ⋮ › **Install app**
@@ -78,7 +78,7 @@ Tried it? Tell us what worked, what didn't, and which signs you want next: **[op
 </p>
 
 ### جرّبه الآن
-افتح **https://salahalghamdi.github.io/sign-bridge/** على الجوال أو الحاسوب واضغط **تشغيل الكاميرا**.
+افتح **https://drsalahalghamdi.github.io/sign-bridge/** على الجوال أو الحاسوب واضغط **تشغيل الكاميرا**.
 
 - **آيفون:** سفاري › مشاركة › **إضافة إلى الشاشة الرئيسية**
 - **أندرويد:** كروم › ⋮ › **تثبيت التطبيق**
@@ -103,7 +103,7 @@ Tried it? Tell us what worked, what didn't, and which signs you want next: **[op
 
 ## Step-by-step guide · دليل الخطوات
 
-The full illustrated guide covers running on a Mac, putting it online, installing on phones, using the app, presenting, brand files and a launch checklist, in English and Arabic: **[guide.html](https://salahalghamdi.github.io/sign-bridge/guide.html)**.
+The full illustrated guide covers running on a Mac, putting it online, installing on phones, using the app, presenting, brand files and a launch checklist, in English and Arabic: **[guide.html](https://drsalahalghamdi.github.io/sign-bridge/guide.html)**.
 
 <p align="center"><img src="docs/guide.png" alt="The Sign Bridge step-by-step guide" width="720"></p>
 
